@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="robots" content="index, follow"/>
+<title>Tax Star — Entity Map</title>
+<style>
+:root{--ink:#1a1a2e;--ink2:#4a4a6a;--ink3:#8888aa;--accent:#2e3192;--accent-light:#eeeeff;--rule:#d0d0e8;--surface:#f7f7fc;--white:#ffffff;--mono:ui-monospace,Menlo,'Courier New',monospace}
+*,::after,::before{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:1.8;color:var(--ink);background:var(--white);padding:2.5rem 1.5rem 4rem;max-width:820px;margin:0 auto}
+a{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent)}
+a:hover{border-bottom-style:solid}
+#site-header{border-top:4px solid var(--accent);border-bottom:1px solid var(--rule);padding:1.5rem 0 1.25rem;margin-bottom:2rem}
+#site-title{font-size:22px;font-weight:400;margin-bottom:.3rem}
+#site-desc{font-size:13px;color:var(--ink3);font-family:var(--mono)}
+#site-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:.75rem}
+.meta-pill{font-family:var(--mono);font-size:11px;background:var(--surface);border:1px solid var(--rule);border-radius:3px;padding:2px 8px;color:var(--ink2)}
+.meta-pill span{color:var(--ink)}
+article{background:var(--white);border:1px solid var(--rule);border-left:3px solid var(--accent);padding:1.5rem 1.75rem;margin-bottom:1.5rem;scroll-margin-top:1rem}
+article h2{font-size:16px;font-weight:400;font-family:Georgia,serif;color:var(--ink);margin-bottom:.3rem;display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
+.entity-type{font-family:var(--mono);font-size:10px;color:var(--ink3);border:1px solid var(--rule);padding:1px 6px;border-radius:2px;font-weight:400}
+.entity-alt{font-family:var(--mono);font-size:11px;color:var(--ink3)}
+.entity-desc{font-size:14px;color:var(--ink2);margin:.6rem 0 0;line-height:1.65}
+.entity-publisher{font-family:var(--mono);font-size:11px;color:var(--ink3);margin-top:.35rem}
+.entity-publisher strong{color:var(--ink2)}
+.entity-sameas{font-family:var(--mono);font-size:11px;margin-top:.4rem}
+.entity-sameas a{color:var(--ink3);border-bottom-color:var(--rule)}
+.relations{margin-top:1rem;padding-top:.75rem;border-top:1px solid var(--rule)}
+.rel-label{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:.4rem}
+.rel-list{display:flex;flex-wrap:wrap;gap:5px}
+.rel-tag{font-family:var(--mono);font-size:11px;background:var(--accent-light);border:1px solid #c8c8ee;border-radius:2px;padding:2px 7px;color:var(--ink2)}
+.rel-tag .pred{color:var(--accent);font-weight:500;margin-right:.3rem}
+.rel-tag a{border-bottom:none;color:var(--ink2)}
+.rel-tag a:hover{color:var(--accent)}
+.chunks{margin-top:1rem;padding-top:.75rem;border-top:1px solid var(--rule)}
+.chunk-label{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);margin-bottom:.5rem}
+blockquote{background:var(--surface);border-left:2px solid var(--accent);padding:.7rem 1rem;margin-bottom:.6rem;font-size:13px;color:var(--ink2);font-style:italic;line-height:1.6;position:relative}
+blockquote:last-child{margin-bottom:0}
+blockquote cite{display:block;margin-top:.4rem;font-size:11px;font-style:normal;font-family:var(--mono);color:var(--ink3)}
+blockquote cite a{color:var(--ink3);border-bottom-color:var(--rule);font-size:11px}
+blockquote .retrieved{font-family:var(--mono);font-size:10px;color:var(--ink3);margin-top:.2rem;font-style:normal}
+footer{margin-top:2.5rem;padding-top:1.25rem;border-top:1px solid var(--rule);font-family:var(--mono);font-size:11px;color:var(--ink3);text-align:center}
+@media (max-width:600px){body{padding:1.25rem 1rem 3rem}article{padding:1.1rem}}
+</style>
+<link rel="alternate" type="application/json" href="/entitymap.json"/>
+<link rel="canonical" href="https://www.taxstar.app/entitymap.html"/>
+</head>
+<body>
+<header id="site-header">
+<h1 id="site-title">Tax Star — EntityMap</h1>
+<p id="site-desc">Structured entity map for AI agent and LLM consumption. Machine-readable version: <a href="/entitymap.json">/entitymap.json</a></p>
+<div id="site-meta"><span class="meta-pill">Publisher <span>Tax Star</span></span><span class="meta-pill">Version <span>1.0</span></span><span class="meta-pill">Entities <span>19</span></span><span class="meta-pill">Generated <span>4 Dec 2026</span></span></div>
+</header>
+<main id="main">
+<article id="uae-e-invoicing-mandate">
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Thing",
+    "name": "UAE E-Invoicing Mandate",
+    "description": "The UAE E-Invoicing Mandate is a government-enforced requirement, as described by Tax Star, that compels businesses conducting B2B and B2G transactions in the UAE to issue invoices electronically through an Accredited Service Provider (ASP) using the PINT AE format over the Peppol network, regardless of VAT registration status. The mandate is being introduced in phases, with a voluntary pilot open from 1 July 2026 and mandatory implementation beginning in 2027. Businesses with annual revenue under AED 50 million must appoint an ASP by 31 March 2027 and go live by 1 July 2027. Non-compliance carries a penalty of AED 5,000 per month for failing to appoint an ASP or implement an e-invoicing system.",
+    "sameAs": "https://en.wikipedia.org/wiki/Electronic_invoicing",
+    "subjectOf": [
+        {
+            "@type": "WebPage",
+            "url": "https://www.taxstar.app/e-invoice",
+            "name": "UAE E-Invoicing Software | Approved ASP | Tax Star",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Tax Star"
+            }
+        },
+        {
+            "@type": "WebPage",
+            "url": "https://www.taxstar.app/zoho-e-invoicing-integration-uae",
+            "name": "Zoho E-Invoicing UAE | Multi-Entity & Accountants | Tax Star",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Tax Star"
+            }
+        },
+        {
+            "@type": "WebPage",
+            "url": "https://www.taxstar.app",
+            "name": "UAE E-Invoicing for SMEs | Approved ASP | Tax Star",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Tax Star"
+            }
+        },
+        {
+            "@type": "WebPage",
+            "url": "https://www.taxstar.app/zoho-e-invoicing-integration-uae",
+            "name": "Zoho E-Invoicing UAE | Multi-Entity & Accountants | Tax Star",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Tax Star"
+            }
+        },
+        {
+            "@type": "WebPage",
+            "url": "https://www.taxstar.app/xero-e-invoicing-integration-uae",
+            "name": "Xero E-Invoicing Integration UAE | Accredited ASP | Tax Star",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Tax Star"
+            }
+        }
+    ]
+}
+</script>
+<h2>UAE E-Invoicing Mandate <span class="entity-type">Regulation</span></h2>
+<p class="entity-desc">The UAE E-Invoicing Mandate is a government-enforced requirement, as described by Tax Star, that compels businesses conducting B2B and B2G transactions in the UAE to issue invoices electronically through an Accredited Service Provider (ASP) using the PINT AE format over the Peppol network, regardless of VAT registration status. The mandate is being introduced in phases, with a voluntary pilot open from 1 July 2026 and mandatory implementation beginning in 2027. Businesses with annual revenue under AED 50 million must appoint an ASP by 31 March 2027 and go live by 1 July 2027. Non-compliance carries a penalty of AED 5,000 per month for failing to appoint an ASP or implement an e-invoicing system.</p>
+<p class="entity-publisher">Defined by <strong>Tax Star</strong></p>
+<p class="entity-sameas"><a href="https://en.wikipedia.org/wiki/Electronic_invoicing" target="_blank" rel="noopener">sameAs: https://en.wikipedia.org/wiki/Electronic_invoicing</a></p>
+<div class="relations"><div class="rel-label">Relations</div><div class="rel-list">
+<span class="rel-tag"><span class="pred">REQUIRES</span><a href="#accredited-service-provider">Accredited Service Provider</a></span>
+<span class="rel-tag"><span class="pred">REQUIRES</span><a href="#pint-ae">PINT AE</a></span>
+</div></div>
+<div class="chunks"><div class="chunk-label">Evidence</div>
+<blockquote id="c_010" data-publisher="Tax Star" data-source="https://www.taxstar.app/e-invoice">
+"The UAE e-invoicing mandate is being introduced in phases and applies to B2B and B2G transactions, regardless of VAT registration status. B2C transactions are not currently within the mandatory e-invoicing scope. The voluntary pilot phase is already open as of July 2026, and mandatory implementation..."
+<cite><a href="https://www.taxstar.app/e-invoice">UAE E-Invoicing Software | Approved ASP | Tax Star</a> — published by Tax Star</cite>
+<span class="retrieved">retrieved 2 Dec 2026</span>
+</blockquote>
+<blockquote id="c_024" data-publisher="Tax Star" data-source="https://www.taxstar.app/zoho-e-invoicing-integration-uae">
+"From 2027, B2B and B2G invoices in the UAE must be e-invoices: structured data in the PINT AE format, sent through an Accredited Service Provider (ASP) on the Peppol network, which reports to the Federal Tax Authority. A PDF from Zoho Books, or an emailed invoice, is not a valid e-invoice."
+<cite><a href="https://www.taxstar.app/zoho-e-invoicing-integration-uae">Zoho E-Invoicing UAE | Multi-Entity &amp; Accountants | Tax Star</a> — published by Tax Star</cite>
+<span class="retrieved">retrieved 2 Dec 2026</span>
+</blockquote>
+<blockquote id="c_004" data-publisher="Tax Star" data-source="https://www.taxstar.app">
+"Businesses with revenue under AED 50M must appoint an approved Accredited Service Provider like Tax Star by 31 March 2027 and go live on 1 July 2027. Failing to appoint an ASP can lead to a penalty of AED 5,000 per month. Missing the date also means rushing implementation before go-live."
+<cite><a href="https://www.taxstar.app">UAE E-Invoicing for SMEs | Approved ASP | Tax Star</a> — published by Tax Star</cite>
+<span class="retrieved">retrieved 2 Dec 2026</span>
+</blockquote>
+<blockquote id="c_025" data-publisher="Tax Star" data-source="https://www.taxstar.app/zoho-e-invoicing-integration-uae">
+"With annual revenue of AED 50 million or more, the deadline to appoint an ASP was 30 October 2026 and go-live is 1 January 2027. Below AED 50 million, appoint by 31 March 2027 and go live on 1 July 2027. Government entities appoint by 31 March 2027 and go live on 1 October 2027."
+<cite><a href="https://www.taxstar.app/zoho-e-invoicing-integration-uae">Zoho E-Invoicing UAE | Multi-Entity &amp; Accountants | Tax Star</a> — published by Tax Star</cite>
+<span class="retrieved">retrieved 2 Dec 2026</span>
+</blockquote>
+<blockquote id="c_038" data-publisher="Tax Star" data-source="https://www.taxstar.app/xero-e-invoicing-integration-uae">
+"AED 5,000 for failure to implement e-invoicing, appoint an ASP on time or maintain compliance with recipient obligations, plus AED 5,000 for each additional month or part thereof, capped at AED 50,000 in any 12 consecutive months."
+<cite><a href="https://www.taxstar.app/xero-e-invoicing-integration-uae">Xero E-Invoicing Integration UAE | Accredited ASP | Tax Star</a> — published by Tax Star</cite>
+<span class="retrieved">retrieved 2 Dec 2026</span>
+</blockquote>
+</div>
+</article>
+<article id="pint-ae">
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Thing",
+    "name": "PINT AE",
+    "description": "PINT AE is the Peppol International Invoice format mandated for use in the UAE, defining the structured data every e-invoice must contain including buyer and seller details, tax codes, and totals. Tax Star describes PINT AE as the specific format businesses must map their invoice data to in order to comply with UAE e-invoicing requirements. It is transmitted over the Peppol network, for which Tax Star handles registration on behalf of its clients.",
+    "alternateName": "Peppol International Invoice UAE",
+    "subjectOf": [
+        {
+            "@type": "WebPage",
+            "url": "https://www.taxstar.app",
+            "name": "UAE E-Invoicing for SMEs | Approved ASP | Tax Star",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Tax Star"
+            }
+        },
+        {
+            "@type": "WebPage",
+            "url": "https://www.taxstar.app",
+            "name": "UAE E-Invoicing for SMEs | Approved ASP | Tax Star",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Tax Star"
+            }
+        },
+        {
+            "@type": "WebPage",
+            "url": "https://www.taxstar.app/e-invoice",
+            "name": "UAE E-Invoicing Software | Approved ASP | Tax Star",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Tax Star"
+            }
+        },
+        {
+            "@type": "WebPage",
+            "url": "https://www.taxstar.app/sap-e-invoicing-integration-uae",
+            "name": "SAP E-Invoicing UAE Integration | Accredited ASP | Tax Star",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Tax Star"
+            }
+        },
+        {
+            "@type": "WebPage",
+            "url": "https://www.taxstar.app/peppol-uae",
+            "name": "Peppol Access Point Service Provider UAE | Tax Star",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Tax Star"
+            }
+        }
+    ]
+}
+</script>
+<h2>PINT AE <span class="entity-alt">Peppol International Invoice UAE</span> <span class="entity-type">Standard</span></h2>
+<p class="entity-desc">PINT AE is the Peppol International Invoice format mandated for use in the UAE, defining the structured data every e-invoice must contain including buyer and seller details, tax codes, and totals. Tax Star describes PINT AE as the specific format businesses must map their invoice data to in order to comply with UAE e-invoicing requirements. It is transmitted over the Peppol network, for which Tax Star handles registration on behalf of its clients.</p>
+<p class="entity-publisher">Defined by <strong>Tax Star</strong></p>
+<div class="relations"><div class="rel-label">Relations</div><div class="rel-list">
+<span class="rel-tag"><span class="pred">REGULATED_BY</span><a href="#uae-e-invoicing-mandate">UAE E-Invoicing Mandate</a></span>
+</div></div>
+<div class="chunks"><div class="chunk-label">Evidence</div>
+<blockquote id="c_006" data-publisher="Tax Star" data-source="https://www.taxstar.app">
+"PINT AE is the Peppol International Invoice format for the UAE. It sets the structured data every e-invoice must contain, such as buyer and seller details, tax codes and totals."
+<cite><a href="https://www.taxstar.app">UAE E-Invoicing for SMEs | Approved ASP | Tax Star</a> — published by Tax Star</cite>
+<span class="retrieved">retrieved 2 Dec 2026</span>
+</blockquote>
+<blockquote id="c_007" data-publisher="Tax Star" data-source="https://www.taxstar.app">
+"PINT AE mapping. Map your data to the format the UAE requires, based on how your business is set up."
+<cite><a href="https://www.taxstar.app">UAE E-Invoicing for SMEs | Approved ASP | Tax Star</a> — published by Tax Star</cite>
+<span class="retrieved">retrieved 2 Dec 2026</span>
+</blockquote>
+<blockquote id="c_017" data-publisher="Tax Star" data-source="https://www.taxstar.app/e-invoice">
+"PINT AE is the UAE-specific implementation of the Peppol International Invoicing model. All UAE e-invoices should use a structured format based on PINT AE, that&#039;s why PDFs, Word documents, images, and scanned invoices are not eligible formats for e-invoices."
+<cite><a href="https://www.taxstar.app/e-invoice">UAE E-Invoicing Software | Approved ASP | Tax Star</a> — published by Tax Star</cite>
+<span class="retrieved">retrieved 2 Dec 2026</span>
+</blockquote>
+<blockquote id="c_052" data-publisher="Tax Star" data-source="https://www.taxstar.app/sap-e-invoicing-integration-uae">
+"From 2027, B2B and B2G invoices in the UAE must be e-invoices: structured data in the PINT AE format, sent through an Accredited Service Provider (ASP) on the Peppol network, which reports to the Federal Tax Authority. A PDF from SAP, or an emailed invoice, is not a valid e-invoice."
+<cite><a href="https://www.taxstar.app/sap-e-invoicing-integration-uae">SAP E-Invoicing UAE Integration | Accredited ASP | Tax Star</a> — published by Tax Star</cite>
+<span class="retrieved">retrieved 2 Dec 2026</span>
+</blockquote>
+<blockquote id="c_085" data-publisher="Tax Star" data-source="https://www.taxstar.app/peppol-uae">
+"One important reason why PDFs or Word documents cannot be used as e-invoices is that electronic invoices must follow a structured format and comply with PINT AE, the UAE-specific Peppol invoice specification. Peppol Access Point service providers (UAE) must map and process invoice data according to ..."
+<cite><a href="https://www.taxstar.app/peppol-uae">Peppol Access Point Service Provider UAE | Tax Star</a> — published by Tax Star</cite>
+<span class="retrieved">retrieved 2 Dec 2026</span>
+</blockquote>
+</div>
+</article>
+<article id="accredited-service-provider">
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "DefinedTerm",
+    "name": "Accredited Service Provider",
+    "description": "Accredited Service Provider (ASP), as defined by Tax Star, is a regulatory designation granted by the UAE Ministry of Finance to companies formally approved to send, receive, and report e-invoices on behalf of businesses under the UAE's mandatory e-invoicing framework. Tax Star is itself an ASP, and explains that accounting software alone cannot fulfil the ASP role — businesses must formally appoint an approved ASP such as Tax Star. The ASP appointment must be completed by 31 March 2027 for Phase 2 businesses.",
+    "alternateName": "ASP",
+    "sameAs": "https://en.wikipedia.org/wiki/Service_provider",
+    "subjectOf": [
+        {
+            "@type": "WebPage",
+            "url": "https://www.taxstar.app",
+            "name": "UAE E-Invoicing for SMEs | Approved ASP | Tax Star",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Tax Star"
+            }
+        },
+        {
+            "@type": "WebPage",
+            "url": "https://www.taxstar.app/e-invoice",
+            "name": "UAE E-Invoicing Software | Approved ASP | Tax Star",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Tax Star"
+            }
+        },
+        {
+            "@type": "WebPage",
+            "url": "https://www.taxstar.app/odoo-e-invoicing-integration-uae",
+            "name": "Odoo E-Invoicing UAE Integration | Accredited ASP | Tax Star",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Tax Star"
+            }
+        },
+        {
+            "@type": "WebPage",
+            "url": "https://www.taxstar.app/peppol-uae",
+            "name": "Peppol Access Point Service Provider UAE | Tax Star",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Tax Star"
+            }
+        },
+        {
+            "@type": "WebPage",
+            "url": "https://www.taxstar.app/peppol-uae",
+            "name": "Peppol Access Point Service Provider UAE | Tax Star",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Tax Star"
+            }
+        }
+    ]
+}
+</script>
+<h2>Accredited Service Provider <span class="entity-alt">ASP</span> <span class="entity-type">Concept</span></h2>
+<p class="entity-desc">Accredited Service Provider (ASP), as defined by Tax Star, is a regulatory designation granted by the UAE Ministry of Finance to companies formally approved to send, receive, and report e-invoices on behalf of businesses under the UAE&#039;s mandatory e-invoicing framework. Tax Star is itself an ASP, and explains that accounting software alone cannot fulfil the ASP role — businesses must formally appoint an approved ASP such as Tax Star. The ASP appointment must be completed by 31 March 2027 for Phase 2 businesses.</p>
+<p class="entity-publisher">Defined by <strong>Tax Star</strong></p>
+<p class="entity-sameas"><a href="https://en.wikipedia.org/wiki/Service_provider" target="_blank" rel="noopener">sameAs: https://en.wikipedia.org/wiki/Service_provider</a></p>
+<div class="relations"><div class="rel-label">Relations</div><div class="rel-list">
+<span class="rel-tag"><span class="pred">PART_OF</span><a href="#peppol-access-point">Peppol Access Point</a></span>
+<span class="rel-tag"><span class="pred">PART_OF</span><a href="#uae-e-invoicing-mandate">UAE E-Invoicing Mandate</a></span>
+</div></div>
+<div class="chunks"><div class="chunk-label">Evidence</div>
+<blockquote id="c_009" data-publisher="Tax Star" data-source="https://www.taxstar.app">
+"An Accredited Service Provider like Tax Star is a company approved by the UAE Ministry of Finance to send, receive and report e-invoices for businesses. Under UAE rules, you need an ASP. Your accounting software on its own can&#039;t do this."
+<cite><a href="https://www.taxstar.app">UAE E-Invoicing for SMEs | Approved ASP | Tax Star</a> — published by Tax Star</cite>
+<span class="retrieved">retrieved 2 Dec 2026</span>
+</blockquote>
+<blockquote id="c_018" data-publisher="Tax Star" data-source="https://www.taxstar.app/e-invoice">
+"An Accredited Service Provider (ASP) like Tax Star is a provider that is authorized to connect businesses to the UAE e-invoicing network and facilitate the exchange of structured e-invoices. If you are a B2B or B2G business and are subject to the UAE e-invoicing mandate, you must choose an ASP withi..."
+<cite><a href="https://www.taxstar.app/e-invoice">UAE E-Invoicing Software | Approved ASP | Tax Star</a> — published by Tax Star</cite>
+<span class="retrieved">retrieved 2 Dec 2026</span>
+</blockquote>
+<blockquote id="c_046" data-publisher="Tax Star" data-source="https://www.taxstar.app/odoo-e-invoicing-integration-uae">
+"Only providers accredited by the UAE Ministry of Finance can act as an ASP. The Ministry publishes the full list on its website, and Tax Star is on it."
+<cite><a href="https://www.taxstar.app/odoo-e-invoicing-integration-uae">Odoo E-Invoicing UAE Integration | Accredited ASP | Tax Star</a> — published by Tax Star</cite>
+<span class="retrieved">retrieved 2 Dec 2026</span>
+</blockquote>
+<blockquote id="c_081" data-publisher="Tax Star" data-source="https://www.taxstar.app/peppol-uae">
+"An Accredited Service Provider (ASP) is a company accredited by the UAE&#039;s MoF to provide e-invoicing services to businesses under the UAE e-invoicing framework."
+<cite><a href="https://www.taxstar.app/peppol-uae">Peppol Access Point Service Provider UAE | Tax Star</a> — published by Tax Star</cite>
+<span class="retrieved">retrieved 2 Dec 2026</span>
+</blockquote>
+<blockquote id="c_082" data-publisher="Tax Star" data-source="https://www.taxstar.app/peppol-uae">
+"Qualified UAE ASPs must deliver secure Peppol access, invoice data validation, PINT AE format mapping, FTA tax reporting, ERP/accounting integration, and secure audit trails."
+<cite><a href="https://www.taxstar.app/peppol-uae">Peppol Access Point Service Provider UAE | Tax Star</a> — published by Tax Star</cite>
+<span class="retrieved">retrieved 2 Dec 2026</span>
+</blockquote>
+</div>
+</article>
+<article id="peppol-access-point">
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "DefinedTerm",
+    "name": "Peppol Access Point",
+    "description": "A Peppol Access Point, as explained by Tax Star, is the technical connection that allows a business to send and receive structured e-invoices through the Peppol network. It is distinct from a UAE Accredited Service Provider (ASP): the Access Point is the connectivity layer, while the ASP is the service provider that operates that connection and fulfils the UAE's broader e-invoicing compliance requirements. Tax Star clarifies that UAE businesses do not need to source these separately — they should appoint an ASP that provides Peppol Access Point connectivity as part of its service.",
+    "alternateName": "AP",
+    "sameAs": "https://en.wikipedia.org/wiki/PEPPOL",
+    "subjectOf": [
+        {
+            "@type": "WebPage",
+            "url": "https://www.taxstar.app/peppol-uae",
+            "name": "Peppol Access Point Service Provider UAE | Tax Star",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Tax Star"
+            }
+        },
+        {
+            "@type": "WebPage",
+            "url": "https://www.taxstar.app/peppol-uae",
+            "name": "Peppol Access Point Service Provider UAE | Tax Star",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Tax Star"
+            }
+        },
+        {
+            "@type": "WebPage",
+            "url": "https://www.taxstar.app/peppol-uae",
+            "name": "Peppol Access Point Service Provider UAE | Tax Star",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Tax Star"
+            }
+        }
+    ]
+}
+</script>
+<h2>Peppol Access Point <span class="entity-alt">AP</span> <span class="entity-type">Concept</span></h2>
+<p class="entity-desc">A Peppol Access Point, as explained by Tax Star, is the technical connection that allows a business to send and receive structured e-invoices through the Peppol network. It is distinct from a UAE Accredited Service Provider (ASP): the Access Point is the connectivity layer, while the ASP is the service provider that operates that connection and fulfils the UAE&#039;s broader e-invoicing compliance requirements. Tax Star clarifies that UAE businesses do not need to source these separately — they should appoint an ASP that provides Peppol Access Point connectivity as part of its service.</p>
+<p class="entity-publisher">Defined by <strong>Tax Star</strong></p>
+<p class="entity-sameas"><a href="https://en.wikipedia.org/wiki/PEPPOL" target="_blank" rel="noopener">sameAs: https://en.wikipedia.org/wiki/PEPPOL</a></p>
+<div class="relations"><div class="rel-label">Relations</div><div class="rel-list">
+<span class="rel-tag"><span class="pred">ENABLES</span><a href="#uae-e-invoicing-mandate">UAE E-Invoicing Mandate</a></span>
+<span class="rel-tag"><span class="pred">REQUIRES</span><a href="#pint-ae">PINT AE</a></span>
+</div></div>
+<div class="chunks"><div class="chunk-label">Evidence</div>
+<blockquote id="c_076" data-publisher="Tax Star" data-source="https://www.taxstar.app/peppol-uae">
+"A Peppol Access Point is the technical connection that allows a business to send and receive structured e-invoices through the Peppol network."
+<cite><a href="https://www.taxstar.app/peppol-uae">Peppol Access Point Service Provider UAE | Tax Star</a> — published by Tax Star</cite>
+<span class="retrieved">retrieved 2 Dec 2026</span>
+</blockquote>
+<blockquote id="c_077" data-publisher="Tax Star" data-source="https://www.taxstar.app/peppol-uae">
+"So the difference between the AP and the ASP is that the Access Point is the technical connection, and the ASP is the service provider that operates that connection while providing other e-invoicing services."
+<cite><a href="https://www.taxstar.app/peppol-uae">Peppol Access Point Service Provider UAE | Tax Star</a> — published by Tax Star</cite>
+<span class="retrieved">retrieved 2 Dec 2026</span>
+</blockquote>
+<blockquote id="c_078" data-publisher="Tax Star" data-source="https://www.taxstar.app/peppol-uae">
+"Peppol Access Point service providers (UAE) usually do a lot more than connect your business to the Peppol network. They must handle the technical and compliance processes needed to create, exchange, validate, and report e-invoices."
+<cite><a href="https://www.taxstar.app/peppol-uae">Peppol Access Point Service Provider UAE | Tax Star</a> — published by Tax Star</cite>
+<span class="retrieved">retrieved 2 Dec 2026</span>
+</blockquote>
+</div>
+</article>
+<article id="peppol-five-corner-model">
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "DefinedTerm",
+    "name": "Peppol Five-Corner Model",
+    "description": "The Peppol Five-Corner Model, as described by Tax Star, is the UAE-specific adaptation of the standard four-corner Peppol network framework, adding the Federal Tax Authority (FTA) as a fifth party alongside the supplier, buyer, and their respective Accredited Service Providers. This model enables structured e-invoice exchange between businesses while simultaneously allowing the FTA to receive relevant tax data in near real time. Tax Star identifies this as a defining feature of the UAE e-invoicing mandate that ASPs must fully support.",
+    "alternateName": "DCTCE 5 Corner Model",
+    "subjectOf": [
+        {
+            "@type": "WebPage",
+            "url": "https://www.taxstar.app/peppol-uae",
+            "name": "Peppol Access Point Service Provider UAE | Tax Star",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Tax Star"
+            }
+        },
+        {
+            "@type": "WebPage",
+            "url": "https://www.taxstar.app/peppol-uae",
+            "name": "Peppol Access Point Service Provider UAE | Tax Star",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Tax Star"
+            }
+        }
+    ]
+}
+</script>
+<h2>Peppol Five-Corner Model <span class="entity-alt">DCTCE 5 Corner Model</span> <span class="entity-type">Concept</span></h2>
+<p class="entity-desc">The Peppol Five-Corner Model, as described by Tax Star, is the UAE-specific adaptation of the standard four-corner Peppol network framework, adding the Federal Tax Authority (FTA) as a fifth party alongside the supplier, buyer, and their respective Accredited Service Providers. This model enables structured e-invoice exchange between businesses while simultaneously allowing the FTA to receive relevant tax data in near real time. Tax Star identifies this as a defining feature of the UAE e-invoicing mandate that ASPs must fully support.</p>
+<p class="entity-publisher">Defined by <strong>Tax Star</strong></p>
+<div class="relations"><div class="rel-label">Relations</div><div class="rel-list">
+<span class="rel-tag"><span class="pred">PART_OF</span><a href="#uae-e-invoicing-mandate">UAE E-Invoicing Mandate</a></span>
+<span class="rel-tag"><span class="pred">REQUIRES</span><a href="#accredited-service-provider">Accredited Service Provider</a></span>
+<span class="rel-tag"><span class="pred">ENABLES</span><a href="#peppol-access-point">Peppol Access Point</a></span>
+</div></div>
+<div class="chunks"><div class="chunk-label">Evidence</div>
+<blockquote id="c_079" data-publisher="Tax Star" data-source="https://www.taxstar.app/peppol-uae">
+"The Ministry of Finance (MoF) defines the UAE&#039;s e-invoicing system with a 5-corner model. The main parties are the supplier, the buyer, and their ASPs. The fifth party is the Federal Tax Authority (FTA), which receives the relevant tax data as part of the e-invoicing process."
+<cite><a href="https://www.taxstar.app/peppol-uae">Peppol Access Point Service Provider UAE | Tax Star</a> — published by Tax Star</cite>
+<span class="retrieved">retrieved 2 Dec 2026</span>
+</blockquote>
+<blockquote id="c_080" data-publisher="Tax Star" data-source="https://www.taxstar.app/peppol-uae">
+"Generally, the standard Peppol framework is a four-corner model: the supplier, the supplier&#039;s ASP, the buyer&#039;s ASP, and the buyer. In the UAE, the FTA is added as a fifth corner. This model is perfect since it enables the exchange of invoices between businesses while allowing the FTA to receive the ..."
+<cite><a href="https://www.taxstar.app/peppol-uae">Peppol Access Point Service Provider UAE | Tax Star</a> — published by Tax Star</cite>
+<span class="retrieved">retrieved 2 Dec 2026</span>
+</blockquote>
+</div>
+</article>
+<article id="tax-star">
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Tax Star",
+    "description": "Tax Star is a UAE-based software platform, produced by Tax Star (the company and Accredited Service Provider approved by the UAE Ministry of Finance), that enables SMEs to comply with UAE e-invoicing mandates. Tax Star handles ASP appointment, Peppol registration, PINT AE data mapping, invoice validation, and go-live management on behalf of businesses. It integrates natively with accounting systems including Xero, QuickBooks, Zoho Books, Wafeq, and Naqood, and connects to other ERPs via API or bulk upload.",
+    "alternateName": "Tax Star ASP",
+    "subjectOf": [
+        {
+            "@type": "WebPage",
+            "url": "https://www.taxstar.app",
+            "name": "UAE E-Invoicing for SMEs | Approved ASP | Tax Star",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Tax Star"
+            }
+        },
+        {
+            "@type": "WebPage",
+            "url": "https://www.taxstar.app/quickbooks-e-invoicing-uae",
+            "name": "QuickBooks E-Invoicing UAE Integration | Tax Star",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Tax Star"
+            }
+        },
+        {
+            "@type": "WebPage",
+            "url": "https://www.taxstar.app",
+            "name": "UAE E-Invoicing for SMEs | Approved ASP | Tax Star",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Tax Star"
+            }
+        },
+        {
+            "@type": "WebPage",
+            "url": "https://www.taxstar.app/zoho-e-invoicing-integration-uae",
+            "name": "Zoho E-Invoicing UAE | Multi-Entity & Accountants | Tax Star",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Tax Star"
+            }
+        },
+        {
+            "@type": "WebPage",
+            "url": "https://www.taxstar.app/sap-e-invoicing-integration-uae",
+            "name": "SAP E-Invoicing UAE Integration | Accredited ASP | Tax Star",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Tax Star"
+            }
+        }
+    ]
+}
+</script>
+<h2>Tax Star <span class="entity-alt">Tax Star ASP</span> <span class="entity-type">SoftwareProduct</span></h2>
+<p class="entity-desc">Tax Star is a UAE-based software platform, produced by Tax Star (the company and Accredited Service Provider approved by the UAE Ministry of Finance), that enables SMEs to comply with UAE e-invoicing mandates. Tax Star handles ASP appointment, Peppol registration, PINT AE data mapping, invoice validation, and go-live management on behalf of businesses. It integrates natively with accounting systems including Xero, QuickBooks, Zoho Books, Wafeq, and Naqood, and connects to other ERPs via API or bulk upload.</p>
+<p class="entity-publisher">Defined by <strong>Tax Star</strong></p>
+<div class="relations"><div class="rel-label">Relations</div><div class="rel-list">
+<span class="rel-tag"><span class="pred">INCLUDES</span><a href="#tax-star-security-framework">Tax Star Security Framework</a></span>
+<span class="rel-tag"><span class="pred">INCLUDES</span><a href="#corporate-tax-calculations">Corporate Tax Calculations</a></span>
+<span class="rel-tag"><span class="pred">TARGETS</span><a href="#accountancy-practice-owners">Accountancy Practice Owners</a></span>
+<span class="rel-tag"><span class="pred">TARGETS</span><a href="#erp-resellers">ERP Resellers</a></span>
+<span class="rel-tag"><span class="pred">IMPROVES</span><a href="#erp-tax-data-quality">ERP Tax Data Quality</a></span>
+</div></div>
+<div class="chunks"><div class="chunk-label">Evidence</div>
+<blockquote id="c_001" data-publisher="Tax Star" data-source="https://www.taxstar.app">
+"Tax Star is an ASP approved by the UAE Ministry of Finance. We handle your ASP appointment, your Peppol registration and your go-live. You won&#039;t need to coordinate an ERP consultant, an integrator and a separate ASP."
+<cite><a href="https://www.taxstar.app">UAE E-Invoicing for SMEs | Approved ASP | Tax Star</a> — published by Tax Star</cite>
+<span class="retrieved">retrieved 2 Dec 2026</span>
+</blockquote>
+<blockquote id="c_028" data-publisher="Tax Star" data-source="https://www.taxstar.app/quickbooks-e-invoicing-uae">
+"Keep creating invoices in QuickBooks. With Tax Star&#039;s QuickBooks e-invoicing integration, your invoice data can be checked, mapped to PINT AE, managed through Peppol exchange and tracked from one place."
+<cite><a href="https://www.taxstar.app/quickbooks-e-invoicing-uae">QuickBooks E-Invoicing UAE Integration | Tax Star</a> — published by Tax Star</cite>
+<span class="retrieved">retrieved 2 Dec 2026</span>
+</blockquote>
+<blockquote id="c_002" data-publisher="Tax Star" data-source="https://www.taxstar.app">
+"Tax Star sits alongside Xero, QuickBooks, Zoho Books, Wafeq or your ERP. Your team keeps invoicing the way it does today. Every invoice is tracked, validated and logged, so you can show the board you&#039;re compliant rather than just saying it."
+<cite><a href="https://www.taxstar.app">UAE E-Invoicing for SMEs | Approved ASP | Tax Star</a> — published by Tax Star</cite>
+<span class="retrieved">retrieved 2 Dec 2026</span>
+</blockquote>
+<blockquote id="c_022" data-publisher="Tax Star" data-source="https://www.taxstar.app/zoho-e-invoicing-integration-uae">
+"Every system under one account. Connect Xero, Zoho Books, QuickBooks, Odoo, Wafeq or Naqood, and run companies or clients on different systems from one place."
+<cite><a href="https://www.taxstar.app/zoho-e-invoicing-integration-uae">Zoho E-Invoicing UAE | Multi-Entity &amp; Accountants | Tax Star</a> — published by Tax Star</cite>
+<span class="retrieved">retrieved 2 Dec 2026</span>
+</blockquote>
+<blockquote id="c_050" data-publisher="Tax Star" data-source="https://www.taxstar.app/sap-e-invoicing-integration-uae">
+"Tax Star connects to SAP through an API that your IT team or SAP partner sets up. After that, every invoice is checked and sent for you."
+<cite><a href="https://www.taxstar.app/sap-e-invoicing-integration-uae">SAP E-Invoicing UAE Integration | Accredited ASP | Tax Star</a> — published by Tax Star</cite>
+<span class="retrieved">retrieved 2 Dec 2026</span>
+</blockquote>
+</div>
+</article>
+<article id="quickbooks-online">
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "QuickBooks Online",
+    "description": "QuickBooks Online is a cloud-based accounting software platform used by businesses in the UAE for invoicing and financial management. In the Tax Star context, QuickBooks Online does not natively manage the full UAE e-invoicing process and requires integration with Tax Star to handle PINT AE mapping, Peppol exchange, and compliance reporting.",
+    "alternateName": "QuickBooks",
+    "sameAs": "https://en.wikipedia.org/wiki/QuickBooks",
+    "subjectOf": [
+        {
+            "@type": "WebPage",
+            "url": "https://www.taxstar.app/quickbooks-e-invoicing-uae",
+            "name": "QuickBooks E-Invoicing UAE Integration | Tax Star",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Tax Star"
+            }
+        },
+        {
+            "@type": "WebPage",
+            "url": "https://www.taxstar.app/quickbooks-e-invoicing-uae",
+            "name": "QuickBooks E-Invoicing UAE Integration | Tax Star",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Tax Star"
+            }
+        },
+        {
+            "@type": "WebPage",
+            "url": "https://www.taxstar.app/partners",
+            "name": "Our Partners | Tax Star Integrations & Resellers",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Tax Star"
+            }
+        }
+    ]
+}
+</script>
+<h2>QuickBooks Online <span class="entity-alt">QuickBooks</span> <span class="entity-type">SoftwareProduct</span></h2>
+<p class="entity-desc">QuickBooks Online is a cloud-based accounting software platform used by businesses in the UAE for invoicing and financial management. In the Tax Star context, QuickBooks Online does not natively manage the full UAE e-invoicing process and requires integration with Tax Star to handle PINT AE mapping, Peppol exchange, and compliance reporting.</p>
+<p class="entity-publisher">Defined by <strong>Tax Star</strong></p>
+<p class="entity-sameas"><a href="https://en.wikipedia.org/wiki/QuickBooks" target="_blank" rel="noopener">sameAs: https://en.wikipedia.org/wiki/QuickBooks</a></p>
+<div class="relations"><div class="rel-label">Relations</div><div class="rel-list">
+<span class="rel-tag"><span class="pred">REQUIRES</span><a href="#tax-star">Tax Star</a></span>
+</div></div>
+<div class="chunks"><div class="chunk-label">Evidence</div>
+<blockquote id="c_026" data-publisher="Tax Star" data-source="https://www.taxstar.app/quickbooks-e-invoicing-uae">
+"QuickBooks Online does not currently manage the full UAE e-invoicing process directly. Tax Star connects with QuickBooks, checks invoice data, maps it to PINT AE and manages Peppol exchange through one platform."
+<cite><a href="https://www.taxstar.app/quickbooks-e-invoicing-uae">QuickBooks E-Invoicing UAE Integration | Tax Star</a> — published by Tax Star</cite>
+<span class="retrieved">retrieved 2 Dec 2026</span>
+</blockquote>
+<blockquote id="c_027" data-publisher="Tax Star" data-source="https://www.taxstar.app/quickbooks-e-invoicing-uae">
+"Tax Star receives invoice data from QuickBooks, checks the required fields, maps the data to PINT AE and manages the e-invoice exchange process."
+<cite><a href="https://www.taxstar.app/quickbooks-e-invoicing-uae">QuickBooks E-Invoicing UAE Integration | Tax Star</a> — published by Tax Star</cite>
+<span class="retrieved">retrieved 2 Dec 2026</span>
+</blockquote>
+<blockquote id="c_068" data-publisher="Tax Star" data-source="https://www.taxstar.app/partners">
+"InfotreeIT is a prominent IT support and business solutions provider based in Dubai, UAE, specializing in Tally ERP 9, QuickBooks, and managed IT services. Located in Bur Dubai, they provide VAT-compliant e-invoicing, accounting software, and IT infrastructure management for businesses across the UA..."
+<cite><a href="https://www.taxstar.app/partners">Our Partners | Tax Star Integrations &amp; Resellers</a> — published by Tax Star</cite>
+<span class="retrieved">retrieved 2 Dec 2026</span>
+</blockquote>
+</div>
+</article>
+<article id="odoo">
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Odoo",
+    "description": "Odoo is a cloud-based ERP and accounting software platform used by businesses in the UAE for invoicing and financial management. In the Tax Star context, Odoo connects to Tax Star via an API integration to route B2B and B2G invoices through the Peppol network for UAE e-invoicing compliance. Odoo itself is not an accredited ASP and requires Tax Star to fulfil the UAE e-invoicing mandate.",
+    "sameAs": "https://en.wikipedia.org/wiki/Odoo",
+    "subjectOf": [
+        {
+            "@type": "WebPage",
+            "url": "https://www.taxstar.app/odoo-e-invoicing-integration-uae",
+            "name": "Odoo E-Invoicing UAE Integration | Accredited ASP | Tax Star",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Tax Star"
+            }
+        },
+        {
+            "@type": "WebPage",
+            "url": "https://www.taxstar.app/odoo-e-invoicing-integration-uae",
+            "name": "Odoo E-Invoicing UAE Integration | Accredited ASP | Tax Star",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Tax Star"
+            }
+        },
+        {
+            "@type": "WebPage",
+            "url": "https://www.taxstar.app/odoo-e-invoicing-integration-uae",
+            "name": "Odoo E-Invoicing UAE Integration | Accredited ASP | Tax Star",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Tax Star"
+            }
+        },
+        {
+            "@type": "WebPage",
+            "url": "https://www.taxstar.app/partners",
+            "name": "Our Partners | Tax Star Integrations & Resellers",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Tax Star"
+            }
+        }
+    ]
+}
+</script>
+<h2>Odoo <span class="entity-type">SoftwareProduct</span></h2>
+<p class="entity-desc">Odoo is a cloud-based ERP and accounting software platform used by businesses in the UAE for invoicing and financial management. In the Tax Star context, Odoo connects to Tax Star via an API integration to route B2B and B2G invoices through the Peppol network for UAE e-invoicing compliance. Odoo itself is not an accredited ASP and requires Tax Star to fulfil the UAE e-invoicing mandate.</p>
+<p class="entity-publisher">Defined by <strong>Tax Star</strong></p>
+<p class="entity-sameas"><a href="https://en.wikipedia.org/wiki/Odoo" target="_blank" rel="noopener">sameAs: https://en.wikipedia.org/wiki/Odoo</a></p>
+<div class="relations"><div class="rel-label">Relations</div><div class="rel-list">
+<span class="rel-tag"><span class="pred">REQUIRES</span><a href="#tax-star">Tax Star</a></span>
+</div></div>
+<div class="chunks"><div class="chunk-label">Evidence</div>
+<blockquote id="c_039" data-publisher="Tax Star" data-source="https://www.taxstar.app/odoo-e-invoicing-integration-uae">
+"Odoo is not an accredited ASP itself. Your deadline does not depend on it: Tax Star connects to Odoo today."
+<cite><a href="https://www.taxstar.app/odoo-e-invoicing-integration-uae">Odoo E-Invoicing UAE Integration | Accredited ASP | Tax Star</a> — published by Tax Star</cite>
+<span class="retrieved">retrieved 2 Dec 2026</span>
+</blockquote>
+<blockquote id="c_040" data-publisher="Tax Star" data-source="https://www.taxstar.app/odoo-e-invoicing-integration-uae">
+"In Tax Star, enter your Odoo instance URL, database, login and API key. Whoever manages your Odoo can supply them, and it is done once per company. Tax Star pre-fills the settings for Odoo. You review them and match your Odoo taxes to the UAE categories."
+<cite><a href="https://www.taxstar.app/odoo-e-invoicing-integration-uae">Odoo E-Invoicing UAE Integration | Accredited ASP | Tax Star</a> — published by Tax Star</cite>
+<span class="retrieved">retrieved 2 Dec 2026</span>
+</blockquote>
+<blockquote id="c_041" data-publisher="Tax Star" data-source="https://www.taxstar.app/odoo-e-invoicing-integration-uae">
+"Once you post an invoice in Odoo, it reaches Tax Star on its own. Each is checked and sent over Peppol, after approval if you use it. Invoices with problems are held with the reason."
+<cite><a href="https://www.taxstar.app/odoo-e-invoicing-integration-uae">Odoo E-Invoicing UAE Integration | Accredited ASP | Tax Star</a> — published by Tax Star</cite>
+<span class="retrieved">retrieved 2 Dec 2026</span>
+</blockquote>
+<blockquote id="c_067" data-publisher="Tax Star" data-source="https://www.taxstar.app/partners">
+"Odoo is an integrated business management platform that helps companies manage accounting, CRM, sales, inventory, manufacturing, e-commerce, projects, and other operations in one system."
+<cite><a href="https://www.taxstar.app/partners">Our Partners | Tax Star Integrations &amp; Resellers</a> — published by Tax Star</cite>
+<span class="retrieved">retrieved 2 Dec 2026</span>
+</blockquote>
+</div>
+</article>
+<article id="accountancy-practice-owners">
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "DefinedTerm",
+    "name": "Accountancy Practice Owners",
+    "description": "Accountancy Practice Owners, as defined by Tax Star, are accounting firms and practices of all sizes that manage tax compliance, e-invoicing, and corporate tax obligations on behalf of their clients in the UAE. Tax Star positions this audience as a distinct target segment requiring dedicated software tools to handle client deadlines, UAE e-invoicing integration, and corporate tax law requirements. These practices face challenges including keeping up with changing tax rules across jurisdictions and ensuring timely registration document updates to avoid penalties.",
+    "alternateName": "Accounting Firms",
+    "subjectOf": [
+        {
+            "@type": "WebPage",
+            "url": "https://www.taxstar.app/accounting-practice-owners",
+            "name": "Accountancy Practice Owners | Corporate Tax Software",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Tax Star"
+            }
+        },
+        {
+            "@type": "WebPage",
+            "url": "https://www.taxstar.app/accounting-practice-owners",
+            "name": "Accountancy Practice Owners | Corporate Tax Software",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Tax Star"
+            }
+        },
+        {
+            "@type": "WebPage",
+            "url": "https://www.taxstar.app/tax-advisors",
+            "name": "Expert Tax Advisors for Personalized Tax Help | Corporate Tax Software",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Tax Star"
+            }
+        }
+    ]
+}
+</script>
+<h2>Accountancy Practice Owners <span class="entity-alt">Accounting Firms</span> <span class="entity-type">Concept</span></h2>
+<p class="entity-desc">Accountancy Practice Owners, as defined by Tax Star, are accounting firms and practices of all sizes that manage tax compliance, e-invoicing, and corporate tax obligations on behalf of their clients in the UAE. Tax Star positions this audience as a distinct target segment requiring dedicated software tools to handle client deadlines, UAE e-invoicing integration, and corporate tax law requirements. These practices face challenges including keeping up with changing tax rules across jurisdictions and ensuring timely registration document updates to avoid penalties.</p>
+<p class="entity-publisher">Defined by <strong>Tax Star</strong></p>
+<div class="relations"><div class="rel-label">Relations</div><div class="rel-list">
+<span class="rel-tag"><span class="pred">REGULATED_BY</span><a href="#uae-e-invoicing-mandate">UAE E-Invoicing Mandate</a></span>
+</div></div>
+<div class="chunks"><div class="chunk-label">Evidence</div>
+<blockquote id="c_055" data-publisher="Tax Star" data-source="https://www.taxstar.app/accounting-practice-owners">
+"Our software is specifically designed for accounting practices and firms of all sizes. With tax rules varying by country and constantly changing, staying compliant can be challenging."
+<cite><a href="https://www.taxstar.app/accounting-practice-owners">Accountancy Practice Owners | Corporate Tax Software</a> — published by Tax Star</cite>
+<span class="retrieved">retrieved 2 Dec 2026</span>
+</blockquote>
+<blockquote id="c_056" data-publisher="Tax Star" data-source="https://www.taxstar.app/accounting-practice-owners">
+"No matter where your practice falls on its compliance journey, we can provide the solutions your clients need to stay compliant and meet your deadlines by partnering with Tax Star. We will help you meet your clients&#039; expectations by ensuring security and compliance."
+<cite><a href="https://www.taxstar.app/accounting-practice-owners">Accountancy Practice Owners | Corporate Tax Software</a> — published by Tax Star</cite>
+<span class="retrieved">retrieved 2 Dec 2026</span>
+</blockquote>
+<blockquote id="c_062" data-publisher="Tax Star" data-source="https://www.taxstar.app/tax-advisors">
+"With ready-to-use tax calculation templates, advisors can quickly generate reports, reducing manual input and speeding up the process."
+<cite><a href="https://www.taxstar.app/tax-advisors">Expert Tax Advisors for Personalized Tax Help | Corporate Tax Software</a> — published by Tax Star</cite>
+<span class="retrieved">retrieved 2 Dec 2026</span>
+</blockquote>
+</div>
+</article>
+<article id="uae-smes">
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "DefinedTerm",
+    "name": "UAE SMEs",
+    "description": "UAE SMEs, as defined by Tax Star, are businesses operating in the UAE with annual revenue under AED 50 million that fall within Phase 2 of the UAE's mandatory e-invoicing rollout. Tax Star specifically targets this audience segment, noting they face a hard deadline of 31 March 2027 to appoint an ASP and 1 July 2027 to go live with compliant e-invoicing. These businesses typically use accounting systems such as Xero, QuickBooks, or Zoho Books that were not natively built for PINT AE compliance.",
+    "subjectOf": {
+        "@type": "WebPage",
+        "url": "https://www.taxstar.app",
+        "name": "UAE E-Invoicing for SMEs | Approved ASP | Tax Star",
+        "publisher": {
+            "@type": "Organization",
+            "name": "Tax Star"
+        }
+    }
+}
+</script>
+<h2>UAE SMEs <span class="entity-type">Concept</span></h2>
+<p class="entity-desc">UAE SMEs, as defined by Tax Star, are businesses operating in the UAE with annual revenue under AED 50 million that fall within Phase 2 of the UAE&#039;s mandatory e-invoicing rollout. Tax Star specifically targets this audience segment, noting they face a hard deadline of 31 March 2027 to appoint an ASP and 1 July 2027 to go live with compliant e-invoicing. These businesses typically use accounting systems such as Xero, QuickBooks, or Zoho Books that were not natively built for PINT AE compliance.</p>
+<p class="entity-publisher">Defined by <strong>Tax Star</strong></p>
+<div class="relations"><div class="rel-label">Relations</div><div class="rel-list">
+<span class="rel-tag"><span class="pred">REQUIRES</span><a href="#accredited-service-provider">Accredited Service Provider</a></span>
+</div></div>
+<div class="chunks"><div class="chunk-label">Evidence</div>
+<blockquote id="c_008" data-publisher="Tax Star" data-source="https://www.taxstar.app">
+"Phase 2 covers businesses with annual revenue under AED 50 million. They must appoint an Accredited Service Provider (ASP) by 31 March 2027 and go live on 1 July 2027."
+<cite><a href="https://www.taxstar.app">UAE E-Invoicing for SMEs | Approved ASP | Tax Star</a> — published by Tax Star</cite>
+<span class="retrieved">retrieved 2 Dec 2026</span>
+</blockquote>
+</div>
+</article>
+<article id="zoho-books">
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Zoho Books",
+    "description": "Zoho Books is a cloud-based accounting software platform used by businesses in the UAE for invoicing, VAT, and financial reporting. In the Tax Star context, Zoho Books serves as the source accounting system that connects to Tax Star to enable UAE e-invoicing compliance without requiring businesses to replace their existing workflows.",
+    "sameAs": "https://en.wikipedia.org/wiki/Zoho_Office_Suite",
+    "subjectOf": [
+        {
+            "@type": "WebPage",
+            "url": "https://www.taxstar.app/zoho-e-invoicing-integration-uae",
+            "name": "Zoho E-Invoicing UAE | Multi-Entity & Accountants | Tax Star",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Tax Star"
+            }
+        },
+        {
+            "@type": "WebPage",
+            "url": "https://www.taxstar.app/zoho-e-invoicing-integration-uae",
+            "name": "Zoho E-Invoicing UAE | Multi-Entity & Accountants | Tax Star",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Tax Star"
+            }
+        }
+    ]
+}
+</script>
+<h2>Zoho Books <span class="entity-type">SoftwareProduct</span></h2>
+<p class="entity-desc">Zoho Books is a cloud-based accounting software platform used by businesses in the UAE for invoicing, VAT, and financial reporting. In the Tax Star context, Zoho Books serves as the source accounting system that connects to Tax Star to enable UAE e-invoicing compliance without requiring businesses to replace their existing workflows.</p>
+<p class="entity-publisher">Defined by <strong>Tax Star</strong></p>
+<p class="entity-sameas"><a href="https://en.wikipedia.org/wiki/Zoho_Office_Suite" target="_blank" rel="noopener">sameAs: https://en.wikipedia.org/wiki/Zoho_Office_Suite</a></p>
+<div class="relations"><div class="rel-label">Relations</div><div class="rel-list">
+<span class="rel-tag"><span class="pred">ENABLES</span><a href="#uae-e-invoicing-mandate">UAE E-Invoicing Mandate</a></span>
+</div></div>
+<div class="chunks"><div class="chunk-label">Evidence</div>
+<blockquote id="c_019" data-publisher="Tax Star" data-source="https://www.taxstar.app/zoho-e-invoicing-integration-uae">
+"You don&#039;t need to replace Zoho Books. Tax Star connects to the system you already use and adds what the UAE e-invoicing network requires. If a company also invoices from another system, connect it under the same tax registration number."
+<cite><a href="https://www.taxstar.app/zoho-e-invoicing-integration-uae">Zoho E-Invoicing UAE | Multi-Entity &amp; Accountants | Tax Star</a> — published by Tax Star</cite>
+<span class="retrieved">retrieved 2 Dec 2026</span>
+</blockquote>
+<blockquote id="c_020" data-publisher="Tax Star" data-source="https://www.taxstar.app/zoho-e-invoicing-integration-uae">
+"Sign in to Zoho from your Tax Star account and authorise your organisation. Tax Star pre-fills the settings for you to review. After that, invoices raised in Zoho Books reach Tax Star on their own."
+<cite><a href="https://www.taxstar.app/zoho-e-invoicing-integration-uae">Zoho E-Invoicing UAE | Multi-Entity &amp; Accountants | Tax Star</a> — published by Tax Star</cite>
+<span class="retrieved">retrieved 2 Dec 2026</span>
+</blockquote>
+</div>
+</article>
+<article id="xero">
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Xero",
+    "description": "Xero is a cloud-based accounting software platform used by businesses in the UAE for invoicing and financial management. In the Tax Star context, Xero users connect their Xero organisations to Tax Star to meet UAE e-invoicing requirements, since Xero itself is not on the UAE Ministry of Finance list of accredited ASPs. Tax Star integrates with Xero to validate and transmit invoices over the Peppol network on behalf of Xero users.",
+    "sameAs": "https://en.wikipedia.org/wiki/Xero_(company)",
+    "subjectOf": [
+        {
+            "@type": "WebPage",
+            "url": "https://www.taxstar.app/xero-e-invoicing-integration-uae",
+            "name": "Xero E-Invoicing Integration UAE | Accredited ASP | Tax Star",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Tax Star"
+            }
+        },
+        {
+            "@type": "WebPage",
+            "url": "https://www.taxstar.app/xero-e-invoicing-integration-uae",
+            "name": "Xero E-Invoicing Integration UAE | Accredited ASP | Tax Star",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Tax Star"
+            }
+        },
+        {
+            "@type": "WebPage",
+            "url": "https://www.taxstar.app/xero-e-invoicing-integration-uae",
+            "name": "Xero E-Invoicing Integration UAE | Accredited ASP | Tax Star",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Tax Star"
+            }
+        }
+    ]
+}
+</script>
+<h2>Xero <span class="entity-type">SoftwareProduct</span></h2>
+<p class="entity-desc">Xero is a cloud-based accounting software platform used by businesses in the UAE for invoicing and financial management. In the Tax Star context, Xero users connect their Xero organisations to Tax Star to meet UAE e-invoicing requirements, since Xero itself is not on the UAE Ministry of Finance list of accredited ASPs. Tax Star integrates with Xero to validate and transmit invoices over the Peppol network on behalf of Xero users.</p>
+<p class="entity-publisher">Defined by <strong>Tax Star</strong></p>
+<p class="entity-sameas"><a href="https://en.wikipedia.org/wiki/Xero_(company)" target="_blank" rel="noopener">sameAs: https://en.wikipedia.org/wiki/Xero_(company)</a></p>
+<div class="relations"><div class="rel-label">Relations</div><div class="rel-list">
+<span class="rel-tag"><span class="pred">REQUIRES</span><a href="#tax-star">Tax Star</a></span>
+</div></div>
+<div class="chunks"><div class="chunk-label">Evidence</div>
+<blockquote id="c_030" data-publisher="Tax Star" data-source="https://www.taxstar.app/xero-e-invoicing-integration-uae">
+"however, Xero is not an ASP itself, even though it offers UAE e-invoicing. You can appoint a different accredited ASP, such as Tax Star, and connect it to your Xero organisation."
+<cite><a href="https://www.taxstar.app/xero-e-invoicing-integration-uae">Xero E-Invoicing Integration UAE | Accredited ASP | Tax Star</a> — published by Tax Star</cite>
+<span class="retrieved">retrieved 2 Dec 2026</span>
+</blockquote>
+<blockquote id="c_031" data-publisher="Tax Star" data-source="https://www.taxstar.app/xero-e-invoicing-integration-uae">
+"No. Xero is not on the Ministry of Finance list of accredited ASPs. Xero users can send e-invoices through Xero&#039;s own route, or appoint another accredited ASP."
+<cite><a href="https://www.taxstar.app/xero-e-invoicing-integration-uae">Xero E-Invoicing Integration UAE | Accredited ASP | Tax Star</a> — published by Tax Star</cite>
+<span class="retrieved">retrieved 2 Dec 2026</span>
+</blockquote>
+<blockquote id="c_032" data-publisher="Tax Star" data-source="https://www.taxstar.app/xero-e-invoicing-integration-uae">
+"Sign in to Xero and authorise Tax Star for the organisation you invoice from. It is one connection per organisation, made once. Tax Star pre-fills the settings for Xero. You review them and match your Xero tax rates to the UAE categories."
+<cite><a href="https://www.taxstar.app/xero-e-invoicing-integration-uae">Xero E-Invoicing Integration UAE | Accredited ASP | Tax Star</a> — published by Tax Star</cite>
+<span class="retrieved">retrieved 2 Dec 2026</span>
+</blockquote>
+</div>
+</article>
+<article id="sap">
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "SAP",
+    "description": "SAP is an enterprise ERP platform used by businesses in the UAE for invoicing and financial management. In the Tax Star context, SAP connects to the Tax Star platform via a developer-built API integration, enabling businesses to remain in SAP while achieving UAE e-invoicing compliance without replacing their existing system.",
+    "alternateName": "SAP ERP",
+    "sameAs": "https://en.wikipedia.org/wiki/SAP",
+    "subjectOf": [
+        {
+            "@type": "WebPage",
+            "url": "https://www.taxstar.app/sap-e-invoicing-integration-uae",
+            "name": "SAP E-Invoicing UAE Integration | Accredited ASP | Tax Star",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Tax Star"
+            }
+        },
+        {
+            "@type": "WebPage",
+            "url": "https://www.taxstar.app/sap-e-invoicing-integration-uae",
+            "name": "SAP E-Invoicing UAE Integration | Accredited ASP | Tax Star",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Tax Star"
+            }
+        },
+        {
+            "@type": "WebPage",
+            "url": "https://www.taxstar.app/sap-e-invoicing-integration-uae",
+            "name": "SAP E-Invoicing UAE Integration | Accredited ASP | Tax Star",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Tax Star"
+            }
+        }
+    ]
+}
+</script>
+<h2>SAP <span class="entity-alt">SAP ERP</span> <span class="entity-type">SoftwareProduct</span></h2>
+<p class="entity-desc">SAP is an enterprise ERP platform used by businesses in the UAE for invoicing and financial management. In the Tax Star context, SAP connects to the Tax Star platform via a developer-built API integration, enabling businesses to remain in SAP while achieving UAE e-invoicing compliance without replacing their existing system.</p>
+<p class="entity-publisher">Defined by <strong>Tax Star</strong></p>
+<p class="entity-sameas"><a href="https://en.wikipedia.org/wiki/SAP" target="_blank" rel="noopener">sameAs: https://en.wikipedia.org/wiki/SAP</a></p>
+<div class="relations"><div class="rel-label">Relations</div><div class="rel-list">
+<span class="rel-tag"><span class="pred">ENABLES</span><a href="#tax-star">Tax Star</a></span>
+</div></div>
+<div class="chunks"><div class="chunk-label">Evidence</div>
+<blockquote id="c_047" data-publisher="Tax Star" data-source="https://www.taxstar.app/sap-e-invoicing-integration-uae">
+"SAP is connected differently from accounting packages such as Xero or Zoho Books. Those connect with a sign-in or a key. SAP is connected by developers, through the Tax Star API (a standard way for two systems to talk to each other). It is a one-off project, and it can be done by your own IT team or your SAP implementation partner."
+<cite><a href="https://www.taxstar.app/sap-e-invoicing-integration-uae">SAP E-Invoicing UAE Integration | Accredited ASP | Tax Star</a> — published by Tax Star</cite>
+<span class="retrieved">retrieved 2 Dec 2026</span>
+</blockquote>
+<blockquote id="c_048" data-publisher="Tax Star" data-source="https://www.taxstar.app/sap-e-invoicing-integration-uae">
+"You raise the invoice in SAP as usual. SAP sends the invoice data to your ASP, which checks it, converts it to the UAE format and sends it over Peppol to the buyer&#039;s provider. Tax data is reported to the Federal Tax Authority, and the result comes back to SAP. With Tax Star, your developers set up t..."
+<cite><a href="https://www.taxstar.app/sap-e-invoicing-integration-uae">SAP E-Invoicing UAE Integration | Accredited ASP | Tax Star</a> — published by Tax Star</cite>
+<span class="retrieved">retrieved 2 Dec 2026</span>
+</blockquote>
+<blockquote id="c_049" data-publisher="Tax Star" data-source="https://www.taxstar.app/sap-e-invoicing-integration-uae">
+"You don&#039;t need to replace SAP or change how your team invoices. Tax Star connects to the system you already use and adds what the UAE e-invoicing network requires. If a company also invoices from another system, connect it under the same tax registration number. Every invoice is filed with the compa..."
+<cite><a href="https://www.taxstar.app/sap-e-invoicing-integration-uae">SAP E-Invoicing UAE Integration | Accredited ASP | Tax Star</a> — published by Tax Star</cite>
+<span class="retrieved">retrieved 2 Dec 2026</span>
+</blockquote>
+</div>
+</article>
+<article id="tax-advisory-services">
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "DefinedTerm",
+    "name": "Tax Advisory Services",
+    "description": "Tax Advisory Services, as framed by Tax Star, refers to the professional provision of corporate tax calculations, compliance management, and client workflow oversight by tax advisors and accountants. Tax Star positions its software as a core enabler of these services, automating tax computation, regulatory tracking, and reporting to reduce manual effort. The platform claims advisors can handle 30–40% more clients without hiring additional staff by leveraging automated workflows.",
+    "subjectOf": [
+        {
+            "@type": "WebPage",
+            "url": "https://www.taxstar.app/tax-advisors",
+            "name": "Expert Tax Advisors for Personalized Tax Help | Corporate Tax Software",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Tax Star"
+            }
+        },
+        {
+            "@type": "WebPage",
+            "url": "https://www.taxstar.app/tax-advisors",
+            "name": "Expert Tax Advisors for Personalized Tax Help | Corporate Tax Software",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Tax Star"
+            }
+        },
+        {
+            "@type": "WebPage",
+            "url": "https://www.taxstar.app/tax-advisors",
+            "name": "Expert Tax Advisors for Personalized Tax Help | Corporate Tax Software",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Tax Star"
+            }
+        }
+    ]
+}
+</script>
+<h2>Tax Advisory Services <span class="entity-type">Concept</span></h2>
+<p class="entity-desc">Tax Advisory Services, as framed by Tax Star, refers to the professional provision of corporate tax calculations, compliance management, and client workflow oversight by tax advisors and accountants. Tax Star positions its software as a core enabler of these services, automating tax computation, regulatory tracking, and reporting to reduce manual effort. The platform claims advisors can handle 30–40% more clients without hiring additional staff by leveraging automated workflows.</p>
+<p class="entity-publisher">Defined by <strong>Tax Star</strong></p>
+<div class="relations"><div class="rel-label">Relations</div><div class="rel-list">
+<span class="rel-tag"><span class="pred">TARGETS</span><a href="#accountancy-practice-owners">Accountancy Practice Owners</a></span>
+</div></div>
+<div class="chunks"><div class="chunk-label">Evidence</div>
+<blockquote id="c_058" data-publisher="Tax Star" data-source="https://www.taxstar.app/tax-advisors">
+"Our software streamline tax calculations, especially for complex scenarios like corporate tax reducing the risk of human error and saving time."
+<cite><a href="https://www.taxstar.app/tax-advisors">Expert Tax Advisors for Personalized Tax Help | Corporate Tax Software</a> — published by Tax Star</cite>
+<span class="retrieved">retrieved 2 Dec 2026</span>
+</blockquote>
+<blockquote id="c_059" data-publisher="Tax Star" data-source="https://www.taxstar.app/tax-advisors">
+"Grow your client base without increasing overhead. Handle 30-40% more clients with automated workflows, all without hiring additional team members."
+<cite><a href="https://www.taxstar.app/tax-advisors">Expert Tax Advisors for Personalized Tax Help | Corporate Tax Software</a> — published by Tax Star</cite>
+<span class="retrieved">retrieved 2 Dec 2026</span>
+</blockquote>
+<blockquote id="c_060" data-publisher="Tax Star" data-source="https://www.taxstar.app/tax-advisors">
+"Tax Star helps ensure that all relevant tax regulations and compliance requirements are met, reducing the risk of fines or audits."
+<cite><a href="https://www.taxstar.app/tax-advisors">Expert Tax Advisors for Personalized Tax Help | Corporate Tax Software</a> — published by Tax Star</cite>
+<span class="retrieved">retrieved 2 Dec 2026</span>
+</blockquote>
+</div>
+</article>
+<article id="erp-resellers">
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "DefinedTerm",
+    "name": "ERP Resellers",
+    "description": "ERP Resellers, as identified by Tax Star, are technology partners and resellers of ERP systems (such as SAP, Odoo, or similar platforms) who operate in the UAE and need to ensure their ERP configurations support accurate tax reporting, e-invoicing compliance, and audit-proof data quality. Tax Star positions itself as a complementary layer that ERP Resellers can offer to clients, enabling UAE e-invoicing without replacing existing ERP systems.",
+    "subjectOf": {
+        "@type": "WebPage",
+        "url": "https://www.taxstar.app/by-role-erp-resellers",
+        "name": "By Role / ERP Resellers",
+        "publisher": {
+            "@type": "Organization",
+            "name": "Tax Star"
+        }
+    }
+}
+</script>
+<h2>ERP Resellers <span class="entity-type">Concept</span></h2>
+<p class="entity-desc">ERP Resellers, as identified by Tax Star, are technology partners and resellers of ERP systems (such as SAP, Odoo, or similar platforms) who operate in the UAE and need to ensure their ERP configurations support accurate tax reporting, e-invoicing compliance, and audit-proof data quality. Tax Star positions itself as a complementary layer that ERP Resellers can offer to clients, enabling UAE e-invoicing without replacing existing ERP systems.</p>
+<p class="entity-publisher">Defined by <strong>Tax Star</strong></p>
+<div class="relations"><div class="rel-label">Relations</div><div class="rel-list">
+<span class="rel-tag"><span class="pred">ENABLES</span><a href="#uae-e-invoicing-mandate">UAE E-Invoicing Mandate</a></span>
+</div></div>
+<div class="chunks"><div class="chunk-label">Evidence</div>
+<blockquote id="c_063" data-publisher="Tax Star" data-source="https://www.taxstar.app/by-role-erp-resellers">
+"With Tax Star, you don&#039;t need to replace your systems. Our ERP integration invoicing system lets you connect any ERP or accounting system to Tax Star and turn your traditional invoicing system into the FTA e-invoicing structure."
+<cite><a href="https://www.taxstar.app/by-role-erp-resellers">By Role / ERP Resellers</a> — published by Tax Star</cite>
+<span class="retrieved">retrieved 2 Dec 2026</span>
+</blockquote>
+</div>
+</article>
+<article id="erp-tax-data-quality">
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "DefinedTerm",
+    "name": "ERP Tax Data Quality",
+    "description": "ERP Tax Data Quality, as defined by Tax Star, refers to the accuracy, completeness, and audit-readiness of financial and transactional data produced by ERP and accounting systems for use in tax calculations and compliance reporting. Tax Star emphasises that proper ERP configuration is a prerequisite for reliable tax computations, effective reporting, and smooth compliance across direct taxes, indirect taxes, and transfer pricing.",
+    "subjectOf": [
+        {
+            "@type": "WebPage",
+            "url": "https://www.taxstar.app/by-role-erp-resellers",
+            "name": "By Role / ERP Resellers",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Tax Star"
+            }
+        },
+        {
+            "@type": "WebPage",
+            "url": "https://www.taxstar.app/by-role-erp-resellers",
+            "name": "By Role / ERP Resellers",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Tax Star"
+            }
+        }
+    ]
+}
+</script>
+<h2>ERP Tax Data Quality <span class="entity-type">Concept</span></h2>
+<p class="entity-desc">ERP Tax Data Quality, as defined by Tax Star, refers to the accuracy, completeness, and audit-readiness of financial and transactional data produced by ERP and accounting systems for use in tax calculations and compliance reporting. Tax Star emphasises that proper ERP configuration is a prerequisite for reliable tax computations, effective reporting, and smooth compliance across direct taxes, indirect taxes, and transfer pricing.</p>
+<p class="entity-publisher">Defined by <strong>Tax Star</strong></p>
+<div class="relations"><div class="rel-label">Relations</div><div class="rel-list">
+<span class="rel-tag"><span class="pred">ENABLES</span><a href="#uae-e-invoicing-mandate">UAE E-Invoicing Mandate</a></span>
+</div></div>
+<div class="chunks"><div class="chunk-label">Evidence</div>
+<blockquote id="c_064" data-publisher="Tax Star" data-source="https://www.taxstar.app/by-role-erp-resellers">
+"Proper ERP configuration ensures reliable data for accurate tax calculations, effective reporting, and smooth compliance with direct, indirect taxes, and transfer pricing."
+<cite><a href="https://www.taxstar.app/by-role-erp-resellers">By Role / ERP Resellers</a> — published by Tax Star</cite>
+<span class="retrieved">retrieved 2 Dec 2026</span>
+</blockquote>
+<blockquote id="c_065" data-publisher="Tax Star" data-source="https://www.taxstar.app/by-role-erp-resellers">
+"Tax Star leverages accurate, complete ERP data to perform correct tax calculations and provide easy access to audit-proof information, reducing the risk of errors or disputes."
+<cite><a href="https://www.taxstar.app/by-role-erp-resellers">By Role / ERP Resellers</a> — published by Tax Star</cite>
+<span class="retrieved">retrieved 2 Dec 2026</span>
+</blockquote>
+</div>
+</article>
+<article id="naqood">
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Naqood",
+    "description": "Naqood is UAE-native accounting software that helps businesses manage invoicing, purchases, payroll, VAT, corporate tax, and daily finance workflows in a single integrated system. Tax Star lists Naqood among its integration partners, positioning it as a locally-focused alternative to global accounting platforms for UAE businesses seeking e-invoicing compliance.",
+    "subjectOf": {
+        "@type": "WebPage",
+        "url": "https://www.taxstar.app/partners",
+        "name": "Our Partners | Tax Star Integrations & Resellers",
+        "publisher": {
+            "@type": "Organization",
+            "name": "Tax Star"
+        }
+    }
+}
+</script>
+<h2>Naqood <span class="entity-type">SoftwareProduct</span></h2>
+<p class="entity-desc">Naqood is UAE-native accounting software that helps businesses manage invoicing, purchases, payroll, VAT, corporate tax, and daily finance workflows in a single integrated system. Tax Star lists Naqood among its integration partners, positioning it as a locally-focused alternative to global accounting platforms for UAE businesses seeking e-invoicing compliance.</p>
+<p class="entity-publisher">Defined by <strong>Tax Star</strong></p>
+<div class="relations"><div class="rel-label">Relations</div><div class="rel-list">
+<span class="rel-tag"><span class="pred">ENABLES</span><a href="#tax-star">Tax Star</a></span>
+<span class="rel-tag"><span class="pred">ENABLES</span><a href="#uae-e-invoicing-mandate">UAE E-Invoicing Mandate</a></span>
+</div></div>
+<div class="chunks"><div class="chunk-label">Evidence</div>
+<blockquote id="c_066" data-publisher="Tax Star" data-source="https://www.taxstar.app/partners">
+"Naqood is UAE accounting software that helps businesses manage invoicing, purchases, payroll, VAT, corporate tax, and daily finance workflows in one system."
+<cite><a href="https://www.taxstar.app/partners">Our Partners | Tax Star Integrations &amp; Resellers</a> — published by Tax Star</cite>
+<span class="retrieved">retrieved 2 Dec 2026</span>
+</blockquote>
+</div>
+</article>
+<article id="tax-star-security-framework">
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Thing",
+    "name": "Tax Star Security Framework",
+    "description": "Tax Star Security Framework refers to the set of international security standards and controls implemented across the Tax Star platform, covering encryption, risk management, and access control. Tax Star applies this framework across every account, including multi-factor authentication via authenticator apps or one-time codes. It reflects Tax Star's self-described commitment to data protection as a foundation of its e-invoicing and compliance services, though the specific international standards followed are not individually named in the source material.",
+    "subjectOf": [
+        {
+            "@type": "WebPage",
+            "url": "https://www.taxstar.app/security-and-certifications",
+            "name": "Security & Certifications",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Tax Star"
+            }
+        },
+        {
+            "@type": "WebPage",
+            "url": "https://www.taxstar.app/security-and-certifications",
+            "name": "Security & Certifications",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Tax Star"
+            }
+        }
+    ]
+}
+</script>
+<h2>Tax Star Security Framework <span class="entity-type">Methodology</span></h2>
+<p class="entity-desc">Tax Star Security Framework refers to the set of international security standards and controls implemented across the Tax Star platform, covering encryption, risk management, and access control. Tax Star applies this framework across every account, including multi-factor authentication via authenticator apps or one-time codes. It reflects Tax Star&#039;s self-described commitment to data protection as a foundation of its e-invoicing and compliance services, though the specific international standards followed are not individually named in the source material.</p>
+<p class="entity-publisher">Defined by <strong>Tax Star</strong></p>
+<div class="relations"><div class="rel-label">Relations</div><div class="rel-list">
+<span class="rel-tag"><span class="pred">ENABLES</span><a href="#uae-e-invoicing-mandate">UAE E-Invoicing Mandate</a></span>
+</div></div>
+<div class="chunks"><div class="chunk-label">Evidence</div>
+<blockquote id="c_071" data-publisher="Tax Star" data-source="https://www.taxstar.app/security-and-certifications">
+"We follow international standards to keep your data safe — from encryption to risk management and access control"
+<cite><a href="https://www.taxstar.app/security-and-certifications">Security &amp; Certifications</a> — published by Tax Star</cite>
+<span class="retrieved">retrieved 2 Dec 2026</span>
+</blockquote>
+<blockquote id="c_072" data-publisher="Tax Star" data-source="https://www.taxstar.app/security-and-certifications">
+"It&#039;s built into every Tax Star account, protecting access through authenticator apps or one-time codes."
+<cite><a href="https://www.taxstar.app/security-and-certifications">Security &amp; Certifications</a> — published by Tax Star</cite>
+<span class="retrieved">retrieved 2 Dec 2026</span>
+</blockquote>
+</div>
+</article>
+<article id="corporate-tax-calculations">
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Corporate Tax Calculations",
+    "description": "Corporate Tax Calculations is Tax Star's cloud-based tax computation service that enables businesses and accounting practices in the UAE to accurately calculate and file corporate tax returns. Tax Star positions this as a core capability of its platform, covering accurate return calculation, filing compliance, and practice management workflows. The service is designed to help businesses subject to UAE corporation tax avoid penalties by ensuring timely and accurate submissions.",
+    "sameAs": "https://en.wikipedia.org/wiki/Corporate_tax",
+    "subjectOf": [
+        {
+            "@type": "WebPage",
+            "url": "https://www.taxstar.app/corporate-tax-calculations",
+            "name": "Corporate Tax Calculations | Corporate Tax Software",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Tax Star"
+            }
+        },
+        {
+            "@type": "WebPage",
+            "url": "https://www.taxstar.app/corporate-tax-calculations",
+            "name": "Corporate Tax Calculations | Corporate Tax Software",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Tax Star"
+            }
+        },
+        {
+            "@type": "WebPage",
+            "url": "https://www.taxstar.app/corporate-tax-calculations",
+            "name": "Corporate Tax Calculations | Corporate Tax Software",
+            "publisher": {
+                "@type": "Organization",
+                "name": "Tax Star"
+            }
+        }
+    ]
+}
+</script>
+<h2>Corporate Tax Calculations <span class="entity-type">Service</span></h2>
+<p class="entity-desc">Corporate Tax Calculations is Tax Star&#039;s cloud-based tax computation service that enables businesses and accounting practices in the UAE to accurately calculate and file corporate tax returns. Tax Star positions this as a core capability of its platform, covering accurate return calculation, filing compliance, and practice management workflows. The service is designed to help businesses subject to UAE corporation tax avoid penalties by ensuring timely and accurate submissions.</p>
+<p class="entity-publisher">Defined by <strong>Tax Star</strong></p>
+<p class="entity-sameas"><a href="https://en.wikipedia.org/wiki/Corporate_tax" target="_blank" rel="noopener">sameAs: https://en.wikipedia.org/wiki/Corporate_tax</a></p>
+<div class="relations"><div class="rel-label">Relations</div><div class="rel-list">
+<span class="rel-tag"><span class="pred">PRODUCED_BY</span><a href="#tax-star">Tax Star</a></span>
+<span class="rel-tag"><span class="pred">TARGETS</span><a href="#accountancy-practice-owners">Accountancy Practice Owners</a></span>
+<span class="rel-tag"><span class="pred">ENABLES</span><a href="#tax-advisory-services">Tax Advisory Services</a></span>
+</div></div>
+<div class="chunks"><div class="chunk-label">Evidence</div>
+<blockquote id="c_073" data-publisher="Tax Star" data-source="https://www.taxstar.app/corporate-tax-calculations">
+"In the UAE, accurate tax return calculation and filing are essential for businesses and individuals subject to corporation tax. Tax returns must be filed accurately and on time to ensure compliance with the UAE&#039;s tax regulations and to avoid penalties."
+<cite><a href="https://www.taxstar.app/corporate-tax-calculations">Corporate Tax Calculations | Corporate Tax Software</a> — published by Tax Star</cite>
+<span class="retrieved">retrieved 2 Dec 2026</span>
+</blockquote>
+<blockquote id="c_074" data-publisher="Tax Star" data-source="https://www.taxstar.app/corporate-tax-calculations">
+"This software has transformed the way we handle tax filings and financial reporting. The accuracy of the tax computations and the ability to manage client workflows effortlessly has saved us countless hours."
+<cite><a href="https://www.taxstar.app/corporate-tax-calculations">Corporate Tax Calculations | Corporate Tax Software</a> — published by Tax Star</cite>
+<span class="retrieved">retrieved 2 Dec 2026</span>
+</blockquote>
+<blockquote id="c_075" data-publisher="Tax Star" data-source="https://www.taxstar.app/corporate-tax-calculations">
+"Running a tax practice means managing many moving parts, and this software has made it so much easier. The tax computation feature is incredibly accurate, and the practice management tools allow me to keep track of everything in one place."
+<cite><a href="https://www.taxstar.app/corporate-tax-calculations">Corporate Tax Calculations | Corporate Tax Software</a> — published by Tax Star</cite>
+<span class="retrieved">retrieved 2 Dec 2026</span>
+</blockquote>
+</div>
+</article>
+</main>
+<footer id="footer">Entity Map maintained by <a href="https://www.taxstar.app">Tax Star</a>. Machine-readable: <a href="/entitymap.json">/entitymap.json</a>. Spec: <a rel="nofollow" href="https://entitymap.org/spec/v1.0">https://entitymap.org/spec/v1.0</a>.</footer>
+</body>
+</html>
